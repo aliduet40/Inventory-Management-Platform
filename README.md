@@ -96,3 +96,76 @@ nodemon → Development auto-reloader
      └── /invoices
            └── invoice_123.json
 
+Features Overview
+1️⃣ User Authentication System:
+Features
+
+Password hashing using bcryptjs
+
+Role-based access control (admin/user)
+
+JWT-based authentication
+
+Optional Redis caching for user info
+
+2️⃣ Product Management (Admin Only)
+Features
+
+Zod/Joi validation
+
+Product filtering (price range, search)
+
+Pagination support
+
+Redis caching for product list
+
+Automatic cache invalidation
+
+Audit log creation on every DB change
+
+3️⃣ Order System:
+Internal Flow
+
+Multi-item order creation
+
+Stock checking using SELECT ... FOR UPDATE
+
+PostgreSQL transaction (atomic stock update + order insert)
+
+Push order processing job into BullMQ queue
+
+4️⃣ Background Job Queue (BullMQ)
+
+When a new order is created →
+A job is added:
+
+Worker Responsibilities
+
+Fetch order & items from DB
+
+Generate invoice JSON → /src/invoices/invoice_123.json
+
+Log each operation using Winston
+
+🛡 Security Features
+
+Helmet security headers
+
+CORS protection
+
+Rate limiting on login
+
+Zod/Joi validation
+
+Centralized error handling
+
+Strong JWT auth
+
+Logging
+
+Using Winston:
+
+logs/access.log
+
+logs/error.log
+
